@@ -1,6 +1,10 @@
-# Resultados generados
+# Resultados generados (solo se versionan los del artículo)
 results/*
 !results/.gitkeep
+!results/configurations.xlsx
+!results/primitives.xlsx
+!results/ablation.xlsx
+!results/ma/
 
 # Compilación y archivos de irace
 calibration/solver
