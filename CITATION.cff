@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "Automatic generation of metaheuristic algorithms for the energy minimization traveling salesman problem: code and instances"
+type: software
+authors:
+  - family-names: "Bustos Romero"
+    given-names: "Antonio Alexander"
+  - family-names: "Contreras-Bolton"
+    given-names: "Carlos"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Automatic generation of metaheuristic algorithms for the energy minimization traveling salesman problem"
+  authors:
+    - family-names: "Bustos Romero"
+      given-names: "Antonio Alexander"
+    - family-names: "Contreras-Bolton"
+      given-names: "Carlos"

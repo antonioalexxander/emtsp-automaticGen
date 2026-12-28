@@ -1,0 +1,57 @@
+###################################################### -*- mode: r -*- #####
+## Scenario setup for Iterated Race (iRace).
+############################################################################
+## To use the default value of a parameter of iRace, simply do not set
+## the parameter (comment it out in this file, and do not give any
+## value on the command line).
+
+## File that contains the description of the parameters.
+parameterFile = "parameters.txt"
+
+## Directory where the programs will be run.
+execDir = "."
+
+## Directory where tuning instances are located, either absolute path or
+## relative to current directory.
+trainInstancesDir = ""
+trainInstancesFile = "instances.txt"
+
+## The maximum number of runs (invocations of targetRunner) that will performed. It
+## determines the (maximum) budget of experiments for the tuning.
+maxExperiments = 20000
+
+## Number of parallel evaluations.
+parallel = 40
+
+## File that contains a set of initial configurations. If empty or NULL,
+## all initial configurations are randomly generated.
+# configurationsFile = ""
+
+## File that contains a list of logical expressions that cannot be TRUE
+## for any evaluated configuration. If empty or NULL, do not use forbidden
+## expressions.
+## Indicates the number of decimal places to be considered for the
+## real parameters.
+## A value of 0 silences all debug messages. Higher values provide
+## more verbose debug messages.
+# debugLevel = 0
+
+## If the target algorithm is deterministic, configurations will be evaluated
+## only once per instance.
+deterministic = 1
+
+## END of scenario file
+############################################################################
+
+repairConfiguration = function (configuration, parameters, digits = 4)
+{
+    Vecino <- c("p_vmc1", "p_vmc2", "p_vmc3", "p_vmc4", "p_vmc5")
+    configuration[Vecino]<-round(configuration[Vecino] / sum(configuration[Vecino]), digits)
+    Perturbaciones <- c("p_per1", "p_per2", "p_per3", "p_per4", "p_per5")
+    configuration[Perturbaciones]<-round(configuration[Perturbaciones] / sum(configuration[Perturbaciones]), digits)
+    Busqueda <- c("p_bus1", "p_bus2", "p_bus3", "p_bus4", "p_bus5", "p_bus6")
+    configuration[Busqueda]<-round(configuration[Busqueda] / sum(configuration[Busqueda]), digits)
+    Reinicio <- c("p_rei", "p_rei1", "p_rei2")
+    configuration[Reinicio]<-round(configuration[Reinicio] / sum(configuration[Reinicio]), digits)
+    return(configuration)
+}

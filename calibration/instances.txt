@@ -1,0 +1,21 @@
+# Training instances: 5 per size, with the time limit (s) and iteration limit of each run
+--instancia ../data/instances/A75-1 --timeLimit 2 --iterMax 100000 --bks 2200711
+--instancia ../data/instances/A75-2 --timeLimit 2 --iterMax 100000 --bks 1789092
+--instancia ../data/instances/A75-3 --timeLimit 2 --iterMax 100000 --bks 1937141
+--instancia ../data/instances/A75-4 --timeLimit 2 --iterMax 100000 --bks 1784895
+--instancia ../data/instances/A75-5 --timeLimit 2 --iterMax 100000 --bks 1988618
+--instancia ../data/instances/A100-6 --timeLimit 3 --iterMax 100000 --bks 3554651
+--instancia ../data/instances/A100-7 --timeLimit 3 --iterMax 100000 --bks 2729007
+--instancia ../data/instances/A100-8 --timeLimit 3 --iterMax 100000 --bks 3053622
+--instancia ../data/instances/A100-9 --timeLimit 3 --iterMax 100000 --bks 2645298
+--instancia ../data/instances/A100-10 --timeLimit 3 --iterMax 100000 --bks 3050842
+--instancia ../data/instances/A150-11 --timeLimit 5 --iterMax 100000 --bks 6051354
+--instancia ../data/instances/A150-12 --timeLimit 5 --iterMax 100000 --bks 6568237
+--instancia ../data/instances/A150-13 --timeLimit 5 --iterMax 100000 --bks 5578812
+--instancia ../data/instances/A150-14 --timeLimit 5 --iterMax 100000 --bks 6555627
+--instancia ../data/instances/A150-15 --timeLimit 5 --iterMax 100000 --bks 4697313
+--instancia ../data/instances/A200-16 --timeLimit 9 --iterMax 100000 --bks 8038858
+--instancia ../data/instances/A200-17 --timeLimit 9 --iterMax 100000 --bks 9033010
+--instancia ../data/instances/A200-18 --timeLimit 9 --iterMax 100000 --bks 8549969
+--instancia ../data/instances/A200-19 --timeLimit 9 --iterMax 100000 --bks 7930222
+--instancia ../data/instances/A200-20 --timeLimit 9 --iterMax 100000 --bks 8523971

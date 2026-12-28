@@ -1,0 +1,50 @@
+#!/bin/bash
+# target-runner de irace para el solver EMTSP (ILS).
+#
+# irace lo llama como:
+#   target-runner <id_config> <id_instancia> <semilla> <línea de instances.txt> <parámetros de la configuración>
+# Todo lo que viene después de <semilla> (instancia, timeLimit, bks y los --parametros) se pasa tal cual al solver.
+# El solver corre 10 semillas internas y entrega por stdout, en su última línea, el GAP promedio (%) contra el BKS.
+
+error() {
+    echo "$(date -u): $0: error: $@" >&2
+    exit 1
+}
+
+# El solver vive junto a este script , sin rutas absolutas.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+EXE="${HERE}/solver"
+
+CONFIG_ID="$1"
+INSTANCE_ID="$2"
+SEED="$3"
+shift 3 || error "Not enough parameters"
+
+[ -x "${EXE}" ] || error "${EXE}: no existe o no es ejecutable (compilar con ./build.sh)"
+
+STDOUT="c${CONFIG_ID}-${INSTANCE_ID}-${SEED}.stdout"
+STDERR="c${CONFIG_ID}-${INSTANCE_ID}-${SEED}.stderr"
+
+# Sin comillas a propósito: si irace entrega la instancia como un solo argumento con espacios,
+# se separa en palabras. set -f evita que el shell expanda comodines.
+set -f
+"${EXE}" $* 1> "${STDOUT}" 2> "${STDERR}"
+STATUS=$?
+set +f
+
+if [ ${STATUS} -ne 0 ]; then
+    error "el solver terminó con código ${STATUS}: $(tail -n 3 "${STDERR}" | tr '\n' ' ')"
+fi
+if [ ! -s "${STDOUT}" ]; then
+    error "${STDOUT}: el solver no imprimió nada: $(tail -n 3 "${STDERR}" | tr '\n' ' ')"
+fi
+
+COST=$(tail -n 1 "${STDOUT}")
+if ! [[ "${COST}" =~ ^[-+]?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$ ]]; then
+    error "el resultado ('${COST}') no es un número válido (¿bks = 0 o salida inesperada?)"
+fi
+
+echo "${COST}"
+
+rm -f "${STDOUT}" "${STDERR}"
+exit 0

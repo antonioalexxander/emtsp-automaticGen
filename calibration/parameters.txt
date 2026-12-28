@@ -1,0 +1,56 @@
+### Parameter file for the EMTSP software
+# name       switch           type values               [conditions (using R syntax)]
+# --- Tuning Global ---
+T                      "--T "                   i       (0, 500)  | ca == "1"
+alpha_t                "--alpha_t "             r       (0.95, 1.0)  | ca == "1"
+p_tau                  "--p_tau "               r       (0.0, 1.0)  | ca == "2"
+alpha_tau              "--alpha_tau "           r       (0.0, 1.0)  | ca == "2"
+eliteSize              "--eliteSize "           i       (5, 30)
+
+# --- Solución inicial y reinicio total: vecino más cercano ---
+# Peso de cada heurística (se normalizan a suma 1 en scenario.txt):
+#   p_vmc1 distancia | p_vmc2 flujo mayor->menor | p_vmc3 flujo menor->mayor | p_vmc4 costo F.O. | p_vmc5 randomizada
+p_vmc1                 "--p_vmc1 "              r       (0.0, 1.0)
+p_vmc2                 "--p_vmc2 "              r       (0.0, 1.0)
+p_vmc3                 "--p_vmc3 "              r       (0.0, 1.0)
+p_vmc4                 "--p_vmc4 "              r       (0.0, 1.0)
+p_vmc5                 "--p_vmc5 "              r       (0.0, 1.0)
+
+# --- 2-opt y swap ---
+p_opt                  "--p_opt "               r       (1.0, 1.4)
+p_swap                 "--p_swap "              r       (1.0, 1.4)
+p_opt1                 "--p_opt1 "              r       (1.0, 1.4)
+p_swap1                "--p_swap1 "             r       (1.0, 1.4)
+p_opt2                 "--p_opt2 "              r       (1.0, 1.4)
+p_swap2                "--p_swap2 "             r       (1.0, 1.4)
+
+# --- Control ILS ---
+cils                   "--cils "                r       (0.0, 0.3)  | ca == "0"
+# --- Perturbaciones ---
+p_pert                 "--p_pert "              r       (0.0, 1.0)
+p_per1                 "--p_per1 "              r       (0.0, 1.0)
+p_per2                 "--p_per2 "              r       (0.0, 1.0)
+p_per3                 "--p_per3 "              r       (0.0, 1.0)
+p_per4                 "--p_per4 "              r       (0.0, 1.0)
+p_per5                 "--p_per5 "              r       (0.0, 1.0)
+
+# --- Búsqueda Local ---
+p_bl                   "--p_bl "                r       (0.0, 1.0) 
+p_bus1                 "--p_bus1 "              r       (0.0, 1.0)
+p_bus2                 "--p_bus2 "              r       (0.0, 1.0)
+p_bus3                 "--p_bus3 "              r       (0.0, 1.0)
+p_bus4                 "--p_bus4 "              r       (0.0, 1.0)
+p_bus5                 "--p_bus5 "              r       (0.0, 1.0)
+p_bus6                 "--p_bus6 "              r       (0.0, 1.0)
+
+# --- Aceptación ---
+# ca: 0 = relativa (cils), 1 = SA (T, alpha_t), 2 = TA (p_tau, alpha_tau), 3 = élite. Los parámetros de cada criterio solo se calibran cuando ese criterio está activo.
+ca                     "--ca "                  c       (0, 1, 2, 3)
+# --- Reinicio ---
+p_rei                  "--p_rei "               r       (0.0, 1.0)
+p_rei1                 "--p_rei1 "              r       (0.0, 1.0)
+p_rei2                 "--p_rei2 "              r       (0.0, 1.0)
+it_rei                 "--it_rei "              i       (100, 100000)
+
+p_rei_ca               "--p_rei_ca "            r       (0.0, 1.0)  | ca %in% c("1","2")
+p_rei_elite            "--p_rei_elite "         r       (0.0, 1.0)

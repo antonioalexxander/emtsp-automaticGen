@@ -1,0 +1,15 @@
+# Resultados generados
+results/*
+!results/.gitkeep
+
+# Compilación y archivos de irace
+calibration/solver
+calibration/*.stdout
+calibration/*.stderr
+calibration/*.Rdata
+
+# Python y sistema
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
